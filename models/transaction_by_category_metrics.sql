@@ -28,7 +28,7 @@ month_to_date AS (
     SUM(s.total_amount) AS mtd_total_amount,
     SUM(s.transaction_count) AS mtd_transaction_count
   FROM date_spine d
-  JOIN workspace.practice.daily_transaction_summary s
+  JOIN bounded_read s
     ON s.summary_date BETWEEN DATE_TRUNC('month', d.metric_date) AND d.metric_date
   GROUP BY d.metric_date, s.category
 ),
@@ -40,7 +40,7 @@ prior_month AS (
     SUM(s.total_amount) AS prior_month_total_amount,
     SUM(s.transaction_count) AS prior_month_transaction_count
   FROM date_spine d
-  JOIN workspace.practice.daily_transaction_summary s
+  JOIN bounded_read s
     ON s.summary_date BETWEEN ADD_MONTHS(DATE_TRUNC('month', d.metric_date), -1)
                           AND DATE_ADD(DATE_TRUNC('month', d.metric_date), -1)
   GROUP BY d.metric_date, s.category
