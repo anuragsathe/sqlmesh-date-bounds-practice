@@ -1,2 +1,0 @@
-sqlmesh[databricks]==0.237.0
-regex==2024.11.6
